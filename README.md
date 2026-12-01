@@ -34,15 +34,15 @@ O usuário escolhe as categorias, ajusta individualmente os níveis de cada comp
 
 ## Competências disponíveis
 
-1. Proatividade e Engajamento, Trabalho em Equipe, Organização e Gestão do Tempo, Comunicação.
-2. Google Sheets, Google Docs, Conhecimento Financeiro, Prudência.
-3. Melhoria de Processos, Pensamento Crítico, Capacidade Analítica.
-4. Notion, Google Sheets/Excel, Pesquisa Estruturada.
-5. Oratória, Escuta Ativa, Técnicas de Venda, Domínio do Portfólio, Diagnóstico.
-6. Criatividade, Senso Estético, Atualização de Tendências, Análise de Métricas, Capacidade de Adaptação.
-7. Ética, Empatia, Consciência Social, Flexibilidade.
-8. Criatividade, Empatia, Inteligência Emocional, Pensamento Crítico.
-
+Categoria	Competências
+Geral	Proatividade e Engajamento, Trabalho em Equipe, Organização e Gestão do Tempo, Comunicação
+JFIN	Google Sheets, Google Docs, Conhecimento Financeiro, Prudência
+Projetos	Melhoria de Processos, Pensamento Crítico, Capacidade Analítica
+P&I	Notion, Google Sheets/Excel, Pesquisa Estruturada
+Comercial	Oratória, Escuta Ativa, Técnicas de Venda, Domínio do Portfólio, Diagnóstico
+Marketing	Criatividade, Senso Estético, Atualização de Tendências, Análise de Métricas, Capacidade de Adaptação
+Liga	Ética, Empatia, Consciência Social, Flexibilidade
+GP	Criatividade, Empatia, Inteligência Emocional, Pensamento Crítico
 ## Níveis de competência
 
 Cada competência possui três níveis de classificação, definidos individualmente pelo usuário.
