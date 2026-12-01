@@ -32,17 +32,21 @@ O usuário escolhe as categorias, ajusta individualmente os níveis de cada comp
 | Exportação | Gera uma imagem PNG da matriz |
 | Reset | Restaura a configuração inicial |
 
-## Competências disponíveis
+## Categorias e competências
 
-Categoria	Competências
-Geral	Proatividade e Engajamento, Trabalho em Equipe, Organização e Gestão do Tempo, Comunicação
-JFIN	Google Sheets, Google Docs, Conhecimento Financeiro, Prudência
-Projetos	Melhoria de Processos, Pensamento Crítico, Capacidade Analítica
-P&I	Notion, Google Sheets/Excel, Pesquisa Estruturada
-Comercial	Oratória, Escuta Ativa, Técnicas de Venda, Domínio do Portfólio, Diagnóstico
-Marketing	Criatividade, Senso Estético, Atualização de Tendências, Análise de Métricas, Capacidade de Adaptação
-Liga	Ética, Empatia, Consciência Social, Flexibilidade
-GP	Criatividade, Empatia, Inteligência Emocional, Pensamento Crítico
+O sistema possui oito categorias previamente configuradas:
+
+| Categoria | Competências |
+|---|---|
+| **Geral** | Proatividade e Engajamento, Trabalho em Equipe, Organização e Gestão do Tempo, Comunicação |
+| **JFIN** | Google Sheets, Google Docs, Conhecimento Financeiro, Prudência |
+| **Projetos** | Melhoria de Processos, Pensamento Crítico, Capacidade Analítica |
+| **P&I** | Notion, Google Sheets/Excel, Pesquisa Estruturada |
+| **Comercial** | Oratória, Escuta Ativa, Técnicas de Venda, Domínio do Portfólio, Diagnóstico |
+| **Marketing** | Criatividade, Senso Estético, Atualização de Tendências, Análise de Métricas, Capacidade de Adaptação |
+| **Liga** | Ética, Empatia, Consciência Social, Flexibilidade |
+| **GP** | Criatividade, Empatia, Inteligência Emocional, Pensamento Crítico |
+
 ## Níveis de competência
 
 Cada competência possui três níveis de classificação, definidos individualmente pelo usuário.
@@ -67,12 +71,28 @@ A matriz apresenta os níveis por meio de barras visuais, facilitando a leitura 
 | Tecnologia | Aplicação |
 |---|---|
 | HTML5 | Estrutura da aplicação |
-| CSS3 | Estilização e organização dos elementos |
+| CSS3 | Estilização, organização dos elementos e responsividade |
 | JavaScript | Lógica de seleção, validação, gerenciamento dos níveis e renderização |
 | html2canvas | Conversão da matriz em imagem PNG |
 
 O projeto utiliza JavaScript puro, sem dependência de frameworks ou backend próprio.
 
+## Como utilizar
+
+### Gerar uma matriz
+
+1. Selecione de duas a quatro categorias.
+2. Defina o nível de cada competência.
+3. Confira o resultado na prévia.
+4. Clique em **Baixar PNG** para exportar a matriz.
+5. Utilize **Resetar** para retornar à configuração inicial.
+
+## Possíveis evoluções
+
+- Permitir a inclusão e edição de categorias e competências pela própria interface.
+- Implementar o salvamento e a recuperação de configurações.
+- Adicionar novas opções de exportação e personalização visual.
+
 ## Autor
 
-Desenvolvido por [@pethrusaraujo8-ops](https://github.com/pethrusaraujo8-ops)
+Desenvolvido por [@pethrusaraujo8-ops](https://github.com/pethrusaraujo8-ops), no contexto da Iniciativa Consultoria — UERJ.
