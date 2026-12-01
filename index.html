@@ -237,8 +237,9 @@
 
 
 
-        /* CARD 4 COMEÇA ESCONDIDO */
+        /* CARDS 3 E 4 COMEÇAM ESCONDIDOS */
 
+        #cardField3,
         #cardField4 {
             display: none;
         }
@@ -285,18 +286,23 @@
             transition: 0.2s ease;
         }
 
-        .card-action-btn:hover {
+        .card-action-btn:hover:not(:disabled) {
             background: #f0ddff;
 
             transform: translateY(-2px);
         }
 
         #removeCardBtn {
-            display: none;
-
             color: #a22a39;
 
             border-color: #ffffff;
+        }
+
+        .card-action-btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+            transform: none;
+            background: #e9e9e9;
         }
 
 
@@ -339,6 +345,18 @@
             gap: 22px;
 
             margin-top: 20px;
+        }
+
+        .competency-editors.two-editors {
+            grid-template-columns:
+                repeat(
+                    2,
+                    minmax(0, 1fr)
+                );
+
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
         }
 
         .competency-editors.four-editors {
@@ -565,7 +583,11 @@
 
 
 
-        /* QUANDO EXISTIREM 4 CARDS */
+        /* AJUSTE CONFORME A QUANTIDADE DE CARDS */
+
+        .matrix-canvas.two-cards-mode {
+            width: 1050px;
+        }
 
         .matrix-canvas.four-cards-mode {
             width: 1440px;
@@ -952,7 +974,10 @@
 
                 <!-- CARD 3 -->
 
-                <div class="field">
+                <div
+                    class="field"
+                    id="cardField3"
+                >
 
                     <label for="card3">
                         Card 3
@@ -1025,6 +1050,7 @@
             <button
                 id="removeCardBtn"
                 class="card-action-btn"
+                disabled
             >
                 − Remover Card
             </button>
@@ -1237,13 +1263,8 @@ src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js">
 
     let levelsState = {};
 
-
-    /*
-    false = matriz com 3 cards
-    true = matriz com 4 cards
-    */
-
-    let fourthCardActive = false;
+    // A matriz começa com 3 cards e permite variar entre 2 e 4.
+    let activeCardCount = 3;
 
 
 
@@ -1265,6 +1286,10 @@ src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js">
 
     const card4 =
         document.getElementById("card4");
+
+
+    const cardField3 =
+        document.getElementById("cardField3");
 
 
     const cardField4 =
@@ -1374,25 +1399,17 @@ src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js">
 
     function getActiveSelects() {
 
-        const activeSelects = [
+        const allSelects = [
             card1,
             card2,
-            card3
+            card3,
+            card4
         ];
 
-
-        if (
-            fourthCardActive
-        ) {
-
-            activeSelects.push(
-                card4
-            );
-
-        }
-
-
-        return activeSelects;
+        return allSelects.slice(
+            0,
+            activeCardCount
+        );
 
     }
 
@@ -1404,41 +1421,79 @@ src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js">
 
     function getFirstAvailableCard() {
 
-
-        const alreadySelected = [
-
-            card1.value,
-            card2.value,
-            card3.value
-
-        ];
-
-
-        const cardNames =
-            Object.keys(
-                cardsData
+        const alreadySelected =
+            getActiveSelects().map(
+                function(select) {
+                    return select.value;
+                }
             );
 
+        const cardNames =
+            Object.keys(cardsData);
 
-        for (
-            const cardName of cardNames
-        ) {
+        for (const cardName of cardNames) {
 
-
-            if (
-                !alreadySelected.includes(
-                    cardName
-                )
-            ) {
-
+            if (!alreadySelected.includes(cardName)) {
                 return cardName;
-
             }
 
         }
 
+        return null;
 
-        return cardNames[0];
+    }
+
+
+
+    /* ================================= */
+    /* ATUALIZAR OPÇÕES E CONTROLES */
+    /* ================================= */
+
+    function updateSelectOptions() {
+
+        const activeSelects =
+            getActiveSelects();
+
+        activeSelects.forEach(
+            function(select) {
+
+                Array.from(select.options).forEach(
+                    function(option) {
+
+                        option.disabled =
+                            activeSelects.some(
+                                function(otherSelect) {
+                                    return (
+                                        otherSelect !== select &&
+                                        otherSelect.value === option.value
+                                    );
+                                }
+                            );
+
+                    }
+                );
+
+            }
+        );
+
+    }
+
+
+    function syncCardControls() {
+
+        cardField3.style.display =
+            activeCardCount >= 3 ? "flex" : "none";
+
+        cardField4.style.display =
+            activeCardCount >= 4 ? "flex" : "none";
+
+        addCardBtn.disabled =
+            activeCardCount >= 4;
+
+        removeCardBtn.disabled =
+            activeCardCount <= 2;
+
+        updateSelectOptions();
 
     }
 
@@ -1450,6 +1505,7 @@ src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js">
 
     function validateSelections() {
 
+        updateSelectOptions();
 
         const activeSelects =
             getActiveSelects();
@@ -1513,23 +1569,15 @@ src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js">
             "";
 
 
-        if (
-            fourthCardActive
-        ) {
+        competencyEditors.classList.toggle(
+            "two-editors",
+            activeCardCount === 2
+        );
 
-            competencyEditors.classList.add(
-                "four-editors"
-            );
-
-        }
-
-        else {
-
-            competencyEditors.classList.remove(
-                "four-editors"
-            );
-
-        }
+        competencyEditors.classList.toggle(
+            "four-editors",
+            activeCardCount === 4
+        );
 
 
         selectedCards.forEach(
@@ -1730,38 +1778,28 @@ src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js">
 
 
         /*
-        AJUSTA VISUAL PARA 3 OU 4 CARDS
+        AJUSTA O VISUAL CONFORME A QUANTIDADE DE CARDS
         */
 
-        if (
-            fourthCardActive
-        ) {
+        matrixCards.classList.toggle(
+            "two-cards",
+            activeCardCount === 2
+        );
 
+        matrixCards.classList.toggle(
+            "four-cards",
+            activeCardCount === 4
+        );
 
-            matrixCards.classList.add(
-                "four-cards"
-            );
+        exportArea.classList.toggle(
+            "two-cards-mode",
+            activeCardCount === 2
+        );
 
-
-            exportArea.classList.add(
-                "four-cards-mode"
-            );
-
-        }
-
-        else {
-
-
-            matrixCards.classList.remove(
-                "four-cards"
-            );
-
-
-            exportArea.classList.remove(
-                "four-cards-mode"
-            );
-
-        }
+        exportArea.classList.toggle(
+            "four-cards-mode",
+            activeCardCount === 4
+        );
 
 
 
@@ -1909,14 +1947,11 @@ src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js">
 
     function cardsChanged() {
 
+        syncCardControls();
 
-        if (
-            validateSelections()
-        ) {
-
+        if (validateSelections()) {
 
             createEditors();
-
 
             renderMatrix();
 
@@ -1927,90 +1962,57 @@ src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js">
 
 
     /* ================================= */
-    /* ADICIONAR QUARTO CARD */
+    /* ADICIONAR CARD */
     /* ================================= */
 
-    function addFourthCard() {
+    function addCard() {
 
-
-        if (
-            fourthCardActive
-        ) {
-
+        if (activeCardCount >= 4) {
             return;
-
         }
 
+        const nextSelect = [
+            card1,
+            card2,
+            card3,
+            card4
+        ][activeCardCount];
 
-        fourthCardActive =
-            true;
-
-
-        /*
-        ESCOLHE AUTOMATICAMENTE
-        UM CARD QUE AINDA NÃO
-        FOI SELECIONADO
-        */
-
-        card4.value =
+        const availableCard =
             getFirstAvailableCard();
 
+        if (!availableCard || !nextSelect) {
+            return;
+        }
 
+        // Seleciona automaticamente uma categoria ainda não utilizada.
+        nextSelect.value = availableCard;
 
-        cardField4.style.display =
-            "flex";
+        activeCardCount++;
 
+        syncCardControls();
 
-        addCardBtn.style.display =
-            "none";
-
-
-        removeCardBtn.style.display =
-            "inline-block";
-
-
-        validateSelections();
-
-
-        createEditors();
-
-
-        renderMatrix();
+        cardsChanged();
 
     }
 
 
 
     /* ================================= */
-    /* REMOVER QUARTO CARD */
+    /* REMOVER CARD */
     /* ================================= */
 
-    function removeFourthCard() {
+    function removeCard() {
 
+        if (activeCardCount <= 2) {
+            return;
+        }
 
-        fourthCardActive =
-            false;
+        activeCardCount--;
 
+        syncCardControls();
 
-        cardField4.style.display =
-            "none";
-
-
-        addCardBtn.style.display =
-            "inline-block";
-
-
-        removeCardBtn.style.display =
-            "none";
-
-
-        validateSelections();
-
-
-        createEditors();
-
-
-        renderMatrix();
+        cardsChanged();
 
     }
 
@@ -2035,20 +2037,9 @@ src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js">
             "JFIN";
 
 
-        fourthCardActive =
-            false;
+        activeCardCount = 3;
 
-
-        cardField4.style.display =
-            "none";
-
-
-        addCardBtn.style.display =
-            "inline-block";
-
-
-        removeCardBtn.style.display =
-            "none";
+        syncCardControls();
 
 
         selectedCards = [
@@ -2357,13 +2348,13 @@ src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js">
 
     addCardBtn.addEventListener(
         "click",
-        addFourthCard
+        addCard
     );
 
 
     removeCardBtn.addEventListener(
         "click",
-        removeFourthCard
+        removeCard
     );
 
 
@@ -2401,6 +2392,8 @@ src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js">
     card3.value =
         "JFIN";
 
+
+    syncCardControls();
 
     initializeLevels();
 
